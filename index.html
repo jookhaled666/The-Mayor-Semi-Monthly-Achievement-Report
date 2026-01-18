@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mayor - Achievement Report</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Canvas Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;500&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #111827; /* Dark Background */
+            color: #ffffff;
+        }
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+        }
+        .card {
+            background: linear-gradient(145deg, #1f2937, #111827);
+            border: 1px solid #374151;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .accent-text {
+            color: #fbbf24; /* Gold/Amber */
+        }
+        /* Custom Scrollbar for Table */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #1f2937; 
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #4b5563; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #6b7280; 
+        }
+        tr:nth-child(even) {
+            background-color: rgba(31, 41, 55, 0.5);
+        }
+    </style>
+</head>
+<body class="p-6 min-h-screen flex flex-col items-center">
+
+    <!-- Header Section -->
+    <header class="w-full max-w-6xl mb-8 flex justify-between items-center border-b border-gray-700 pb-4">
+        <div>
+            <h1 class="text-4xl font-bold uppercase tracking-wider">The Mayor</h1>
+            <p class="text-gray-400 text-sm mt-1">Semi-Monthly Achievement Report</p>
+        </div>
+        <div class="text-right">
+            <h2 class="text-xl font-bold">Yousef Khaled</h2>
+            <p class="text-blue-400 text-sm font-medium mb-1">SEO & Zoho Administrator</p>
+            <p class="text-green-500 font-mono text-sm">Status: COMPLETED</p>
+            <p class="text-gray-500 text-xs">Jan 18, 2026</p>
+        </div>
+    </header>
+
+    <!-- Key Metrics Row (Stats) -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 w-full max-w-6xl mb-8">
+        <!-- Stat 1 -->
+        <div class="card rounded-xl p-6 flex flex-col items-center justify-center">
+            <h3 class="text-gray-400 text-sm uppercase">Total Pages Created</h3>
+            <p class="text-5xl font-bold mt-2">29</p>
+            <span class="text-green-500 text-xs mt-1">▲ 100% Target Hit</span>
+        </div>
+        <!-- Stat 2 -->
+        <div class="card rounded-xl p-6 flex flex-col items-center justify-center">
+            <h3 class="text-gray-400 text-sm uppercase">SEO Green Score</h3>
+            <p class="text-5xl font-bold mt-2 text-green-400">95%</p>
+            <span class="text-gray-500 text-xs mt-1">Rank Math Optimization</span>
+        </div>
+        <!-- Stat 3 -->
+        <div class="card rounded-xl p-6 flex flex-col items-center justify-center">
+            <h3 class="text-gray-400 text-sm uppercase">Tech Setup (Zoho)</h3>
+            <p class="text-5xl font-bold mt-2 accent-text">4/4</p>
+            <span class="text-gray-500 text-xs mt-1">Alias Accounts Live</span>
+        </div>
+        <!-- Stat 4 -->
+        <div class="card rounded-xl p-6 flex flex-col items-center justify-center">
+            <h3 class="text-gray-400 text-sm uppercase">Client Categories</h3>
+            <p class="text-5xl font-bold mt-2">3</p>
+            <span class="text-gray-500 text-xs mt-1">Celeb / Influencer / Brand</span>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-6xl mb-8">
+        
+        <!-- Chart 1: Portfolio Breakdown -->
+        <div class="card rounded-xl p-6">
+            <h3 class="text-xl font-bold mb-4 border-l-4 border-yellow-500 pl-3">Portfolio Distribution</h3>
+            <div class="relative h-64 w-full">
+                <canvas id="portfolioChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Chart 2: SEO Health -->
+        <div class="card rounded-xl p-6">
+            <h3 class="text-xl font-bold mb-4 border-l-4 border-green-500 pl-3">SEO Optimization Health</h3>
+            <div class="relative h-64 w-full flex justify-center">
+                <canvas id="seoChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack Section -->
+    <div class="w-full max-w-6xl mb-8">
+         <div class="card rounded-xl p-6">
+            <h3 class="text-xl font-bold mb-4 border-l-4 border-blue-500 pl-3">Tech Infrastructure (Zoho Workspace)</h3>
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-300 text-sm">Task: Configure Alias Accounts for Internal Communication</p>
+                    <p class="text-xs text-gray-500 mt-1">Objective: Streamline departmental routing without extra licenses.</p>
+                </div>
+                <div class="text-right">
+                    <span class="px-4 py-2 bg-blue-900 text-blue-300 rounded text-sm font-bold">100% Completed</span>
+                </div>
+            </div>
+            <div class="w-full bg-gray-700 rounded-full h-2 mt-4">
+                <div class="bg-blue-500 h-2 rounded-full" style="width: 100%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAILED INVENTORY TABLE (The New Part) -->
+    <div class="w-full max-w-6xl mb-12">
+        <div class="card rounded-xl overflow-hidden">
+            <div class="p-6 border-b border-gray-700 flex justify-between items-center">
+                <h3 class="text-xl font-bold border-l-4 border-purple-500 pl-3">Complete Portfolio Inventory (29 Pages)</h3>
+                <span class="text-xs text-gray-400 bg-gray-800 px-2 py-1 rounded">Sorted by Category</span>
+            </div>
+            
+            <div class="overflow-x-auto max-h-[600px] custom-scroll">
+                <table class="w-full text-sm text-left text-gray-400">
+                    <thead class="text-xs text-gray-200 uppercase bg-gray-800 sticky top-0">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">#</th>
+                            <th scope="col" class="px-6 py-3">Client / Brand Name</th>
+                            <th scope="col" class="px-6 py-3">Category</th>
+                            <th scope="col" class="px-6 py-3">Strategic Focus / Service</th>
+                            <th scope="col" class="px-6 py-3 text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Celebrities -->
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">01</td>
+                            <td class="px-6 py-4 font-medium text-white">Mohamed Salah</td>
+                            <td class="px-6 py-4"><span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-0.5 rounded">Celebrity</span></td>
+                            <td class="px-6 py-4">Global Icon Management Strategy</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">02</td>
+                            <td class="px-6 py-4 font-medium text-white">Nancy Ajram</td>
+                            <td class="px-6 py-4"><span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-0.5 rounded">Celebrity</span></td>
+                            <td class="px-6 py-4">Global Pop Icon & Brand Ambassadorship</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">03</td>
+                            <td class="px-6 py-4 font-medium text-white">Amr Diab</td>
+                            <td class="px-6 py-4"><span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-0.5 rounded">Celebrity</span></td>
+                            <td class="px-6 py-4">Legacy Management & Digital Evolution</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">04</td>
+                            <td class="px-6 py-4 font-medium text-white">Huda Kattan</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">Billion-Dollar Beauty Empire Strategy</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">05</td>
+                            <td class="px-6 py-4 font-medium text-white">Joelle Mardinian</td>
+                            <td class="px-6 py-4"><span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-0.5 rounded">Celebrity</span></td>
+                            <td class="px-6 py-4">360° Beauty Ecosystem Management</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">06</td>
+                            <td class="px-6 py-4 font-medium text-white">Karen Wazen</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">Global Influencer to Entrepreneur</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">07</td>
+                            <td class="px-6 py-4 font-medium text-white">Ghaith Marwan</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">Viral Storytelling & Content Architecture</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">08</td>
+                            <td class="px-6 py-4 font-medium text-white">Abo Flah</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">Philanthropy-First Gaming Strategy</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">09</td>
+                            <td class="px-6 py-4 font-medium text-white">Khalid Al Ameri</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">Cultural Diplomacy & Global Storytelling</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">10</td>
+                            <td class="px-6 py-4 font-medium text-white">Ahmed Helmy</td>
+                            <td class="px-6 py-4"><span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-0.5 rounded">Celebrity</span></td>
+                            <td class="px-6 py-4">The Creative Artist Strategy</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">11</td>
+                            <td class="px-6 py-4 font-medium text-white">Amina Khalil</td>
+                            <td class="px-6 py-4"><span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-0.5 rounded">Celebrity</span></td>
+                            <td class="px-6 py-4">Authentic Stardom & Social Impact</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">12</td>
+                            <td class="px-6 py-4 font-medium text-white">Arwa Gouda</td>
+                            <td class="px-6 py-4"><span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-0.5 rounded">Celebrity</span></td>
+                            <td class="px-6 py-4">Sophisticated Fashion & Cinema Icon</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">13</td>
+                            <td class="px-6 py-4 font-medium text-white">Hanady Mehanna</td>
+                            <td class="px-6 py-4"><span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-0.5 rounded">Celebrity</span></td>
+                            <td class="px-6 py-4">Luxury Speed Strategy</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">14</td>
+                            <td class="px-6 py-4 font-medium text-white">Noha Nabil</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">The OG Influencer Business Model</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">15</td>
+                            <td class="px-6 py-4 font-medium text-white">Fouz Al Fahad</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">The Royal Standard of Luxury</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">16</td>
+                            <td class="px-6 py-4 font-medium text-white">Hadia Ghaleb</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">The "Ghalba" Marketing Machine</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">17</td>
+                            <td class="px-6 py-4 font-medium text-white">Amr Rady</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">Legacy & Community Management</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">18</td>
+                            <td class="px-6 py-4 font-medium text-white">Ali Ghozlan</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">The Viral Entrepreneur Formula</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">19</td>
+                            <td class="px-6 py-4 font-medium text-white">Amr Maskoun</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">Engineering Viral Comedy</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">20</td>
+                            <td class="px-6 py-4 font-medium text-white">Narins Beauty</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">Gen-Z Beauty & Lifestyle Strategy</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800">
+                            <td class="px-6 py-4">21</td>
+                            <td class="px-6 py-4 font-medium text-white">Saif AlDhahab</td>
+                            <td class="px-6 py-4"><span class="bg-orange-900 text-orange-300 text-xs px-2 py-0.5 rounded">Influencer</span></td>
+                            <td class="px-6 py-4">Luxury Real Estate Branding</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+
+                        <!-- Brands -->
+                        <tr class="border-b border-gray-700 hover:bg-gray-800 bg-gray-900">
+                            <td class="px-6 py-4">22</td>
+                            <td class="px-6 py-4 font-medium text-white">Dior</td>
+                            <td class="px-6 py-4"><span class="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded">Global Brand</span></td>
+                            <td class="px-6 py-4">Marketing Strategy & Influencer Activation</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800 bg-gray-900">
+                            <td class="px-6 py-4">23</td>
+                            <td class="px-6 py-4 font-medium text-white">Nike</td>
+                            <td class="px-6 py-4"><span class="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded">Global Brand</span></td>
+                            <td class="px-6 py-4">Sports Influencers & Performance Marketing</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800 bg-gray-900">
+                            <td class="px-6 py-4">24</td>
+                            <td class="px-6 py-4 font-medium text-white">BOSS | Samsonite</td>
+                            <td class="px-6 py-4"><span class="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded">Global Brand</span></td>
+                            <td class="px-6 py-4">Digital Campaign & Product Launch</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800 bg-gray-900">
+                            <td class="px-6 py-4">25</td>
+                            <td class="px-6 py-4 font-medium text-white">American Tourister</td>
+                            <td class="px-6 py-4"><span class="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded">Global Brand</span></td>
+                            <td class="px-6 py-4">Travel Lifestyle & Digital Marketing</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800 bg-gray-900">
+                            <td class="px-6 py-4">26</td>
+                            <td class="px-6 py-4 font-medium text-white">L'Oréal X Aseel</td>
+                            <td class="px-6 py-4"><span class="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded">Global Brand</span></td>
+                            <td class="px-6 py-4">Campaign Activation & Brand Ambassadorship</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800 bg-gray-900">
+                            <td class="px-6 py-4">27</td>
+                            <td class="px-6 py-4 font-medium text-white">Binghatti</td>
+                            <td class="px-6 py-4"><span class="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded">Global Brand</span></td>
+                            <td class="px-6 py-4">Luxury Real Estate Event Management</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                         <tr class="border-b border-gray-700 hover:bg-gray-800 bg-gray-900">
+                            <td class="px-6 py-4">28</td>
+                            <td class="px-6 py-4 font-medium text-white">SAL Sunglasses</td>
+                            <td class="px-6 py-4"><span class="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded">Global Brand</span></td>
+                            <td class="px-6 py-4">Product Launch & E-commerce Strategy</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-800 bg-gray-900">
+                            <td class="px-6 py-4">29</td>
+                            <td class="px-6 py-4 font-medium text-white">The Mayor X Noon</td>
+                            <td class="px-6 py-4"><span class="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded">Global Brand</span></td>
+                            <td class="px-6 py-4">Event Activation & Partnership</td>
+                            <td class="px-6 py-4 text-center text-green-400">● Live</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-4 bg-gray-800 border-t border-gray-700 text-xs text-gray-500 text-center">
+                * All entries include Elementor Design, SEO Schema, and Optimized Content.
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Script to Render Charts -->
+    <script>
+        // 1. Portfolio Breakdown Chart (Bar)
+        const ctxPortfolio = document.getElementById('portfolioChart').getContext('2d');
+        new Chart(ctxPortfolio, {
+            type: 'bar',
+            data: {
+                labels: ['Celebrities', 'Influencers', 'Global Brands'],
+                datasets: [{
+                    label: 'Pages Created',
+                    data: [8, 13, 8],
+                    backgroundColor: [
+                        'rgba(251, 191, 36, 0.8)', // Gold
+                        'rgba(249, 115, 22, 0.8)', // Orange
+                        'rgba(147, 51, 234, 0.8)', // Purple
+                    ],
+                    borderColor: [
+                        'rgba(251, 191, 36, 1)',
+                        'rgba(249, 115, 22, 1)',
+                        'rgba(147, 51, 234, 1)',
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#374151' },
+                        ticks: { color: '#9CA3AF' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#9CA3AF' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // 2. SEO Health Chart (Doughnut)
+        const ctxSEO = document.getElementById('seoChart').getContext('2d');
+        new Chart(ctxSEO, {
+            type: 'doughnut',
+            data: {
+                labels: ['Green Score (90+)', 'Good (80-90)', 'Pending'],
+                datasets: [{
+                    data: [26, 3, 0],
+                    backgroundColor: [
+                        '#10B981', // Green
+                        '#34D399', // Light Green
+                        '#EF4444'  // Red
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#D1D5DB' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
